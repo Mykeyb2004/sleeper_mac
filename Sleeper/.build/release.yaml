@@ -1,0 +1,77 @@
+client:
+  name: basic
+  file-system: device-agnostic
+tools: {}
+targets:
+  "PackageStructure": ["<PackageStructure>"]
+  "Sleeper-arm64-apple-macosx26.0-release.exe": ["<Sleeper-arm64-apple-macosx26.0-release.exe>"]
+  "Sleeper-arm64-apple-macosx26.0-release.module": ["<Sleeper-arm64-apple-macosx26.0-release.module>"]
+  "main": ["<Sleeper-arm64-apple-macosx26.0-release.exe>","<Sleeper-arm64-apple-macosx26.0-release.module>"]
+  "test": ["<Sleeper-arm64-apple-macosx26.0-release.exe>","<Sleeper-arm64-apple-macosx26.0-release.module>"]
+default: "main"
+nodes:
+  "/Users/zhangqijin/PycharmProjects/sleeper_mac/Sleeper/Sources/Sleeper/":
+    is-directory-structure: true
+    content-exclusion-patterns: [".git",".build"]
+commands:
+  "/Users/zhangqijin/PycharmProjects/sleeper_mac/Sleeper/.build/arm64-apple-macosx/release/Sleeper.build/sources":
+    tool: write-auxiliary-file
+    inputs: ["<sources-file-list>","/Users/zhangqijin/PycharmProjects/sleeper_mac/Sleeper/Sources/Sleeper/ContentView.swift","/Users/zhangqijin/PycharmProjects/sleeper_mac/Sleeper/Sources/Sleeper/SleepManager.swift","/Users/zhangqijin/PycharmProjects/sleeper_mac/Sleeper/Sources/Sleeper/SleeperApp.swift","/Users/zhangqijin/PycharmProjects/sleeper_mac/Sleeper/.build/arm64-apple-macosx/release/Sleeper.build/DerivedSources/resource_bundle_accessor.swift"]
+    outputs: ["/Users/zhangqijin/PycharmProjects/sleeper_mac/Sleeper/.build/arm64-apple-macosx/release/Sleeper.build/sources"]
+    description: "Write auxiliary file /Users/zhangqijin/PycharmProjects/sleeper_mac/Sleeper/.build/arm64-apple-macosx/release/Sleeper.build/sources"
+
+  "/Users/zhangqijin/PycharmProjects/sleeper_mac/Sleeper/.build/arm64-apple-macosx/release/Sleeper.product/Objects.LinkFileList":
+    tool: write-auxiliary-file
+    inputs: ["<link-file-list>","/Users/zhangqijin/PycharmProjects/sleeper_mac/Sleeper/.build/arm64-apple-macosx/release/Sleeper.build/ContentView.swift.o","/Users/zhangqijin/PycharmProjects/sleeper_mac/Sleeper/.build/arm64-apple-macosx/release/Sleeper.build/SleepManager.swift.o","/Users/zhangqijin/PycharmProjects/sleeper_mac/Sleeper/.build/arm64-apple-macosx/release/Sleeper.build/SleeperApp.swift.o","/Users/zhangqijin/PycharmProjects/sleeper_mac/Sleeper/.build/arm64-apple-macosx/release/Sleeper.build/resource_bundle_accessor.swift.o"]
+    outputs: ["/Users/zhangqijin/PycharmProjects/sleeper_mac/Sleeper/.build/arm64-apple-macosx/release/Sleeper.product/Objects.LinkFileList"]
+    description: "Write auxiliary file /Users/zhangqijin/PycharmProjects/sleeper_mac/Sleeper/.build/arm64-apple-macosx/release/Sleeper.product/Objects.LinkFileList"
+
+  "/Users/zhangqijin/PycharmProjects/sleeper_mac/Sleeper/.build/arm64-apple-macosx/release/Sleeper_Sleeper.bundle/AppIcon.png":
+    tool: copy-tool
+    inputs: ["/Users/zhangqijin/PycharmProjects/sleeper_mac/Sleeper/Sources/Sleeper/Resources/AppIcon.png"]
+    outputs: ["/Users/zhangqijin/PycharmProjects/sleeper_mac/Sleeper/.build/arm64-apple-macosx/release/Sleeper_Sleeper.bundle/AppIcon.png"]
+    description: "Copying /Users/zhangqijin/PycharmProjects/sleeper_mac/Sleeper/Sources/Sleeper/Resources/AppIcon.png"
+
+  "/Users/zhangqijin/PycharmProjects/sleeper_mac/Sleeper/.build/arm64-apple-macosx/release/swift-version--58304C5D6DBC2206.txt":
+    tool: write-auxiliary-file
+    inputs: ["<swift-get-version>","/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"]
+    outputs: ["/Users/zhangqijin/PycharmProjects/sleeper_mac/Sleeper/.build/arm64-apple-macosx/release/swift-version--58304C5D6DBC2206.txt"]
+    always-out-of-date: "true"
+    description: "Write auxiliary file /Users/zhangqijin/PycharmProjects/sleeper_mac/Sleeper/.build/arm64-apple-macosx/release/swift-version--58304C5D6DBC2206.txt"
+
+  "<Sleeper-arm64-apple-macosx26.0-release.exe>":
+    tool: phony
+    inputs: ["/Users/zhangqijin/PycharmProjects/sleeper_mac/Sleeper/.build/arm64-apple-macosx/release/Sleeper"]
+    outputs: ["<Sleeper-arm64-apple-macosx26.0-release.exe>"]
+
+  "<Sleeper-arm64-apple-macosx26.0-release.module>":
+    tool: phony
+    inputs: ["/Users/zhangqijin/PycharmProjects/sleeper_mac/Sleeper/.build/arm64-apple-macosx/release/Sleeper.build/ContentView.swift.o","/Users/zhangqijin/PycharmProjects/sleeper_mac/Sleeper/.build/arm64-apple-macosx/release/Sleeper.build/SleepManager.swift.o","/Users/zhangqijin/PycharmProjects/sleeper_mac/Sleeper/.build/arm64-apple-macosx/release/Sleeper.build/SleeperApp.swift.o","/Users/zhangqijin/PycharmProjects/sleeper_mac/Sleeper/.build/arm64-apple-macosx/release/Sleeper.build/resource_bundle_accessor.swift.o","/Users/zhangqijin/PycharmProjects/sleeper_mac/Sleeper/.build/arm64-apple-macosx/release/Modules/Sleeper.swiftmodule"]
+    outputs: ["<Sleeper-arm64-apple-macosx26.0-release.module>"]
+
+  "C.Sleeper-arm64-apple-macosx26.0-release.exe":
+    tool: shell
+    inputs: ["/Users/zhangqijin/PycharmProjects/sleeper_mac/Sleeper/.build/arm64-apple-macosx/release/Sleeper.build/ContentView.swift.o","/Users/zhangqijin/PycharmProjects/sleeper_mac/Sleeper/.build/arm64-apple-macosx/release/Sleeper.build/SleepManager.swift.o","/Users/zhangqijin/PycharmProjects/sleeper_mac/Sleeper/.build/arm64-apple-macosx/release/Sleeper.build/SleeperApp.swift.o","/Users/zhangqijin/PycharmProjects/sleeper_mac/Sleeper/.build/arm64-apple-macosx/release/Sleeper.build/resource_bundle_accessor.swift.o","/Users/zhangqijin/PycharmProjects/sleeper_mac/Sleeper/.build/arm64-apple-macosx/release/Sleeper.product/Objects.LinkFileList"]
+    outputs: ["/Users/zhangqijin/PycharmProjects/sleeper_mac/Sleeper/.build/arm64-apple-macosx/release/Sleeper"]
+    description: "Linking ./.build/arm64-apple-macosx/release/Sleeper"
+    args: ["/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc","-L","/Users/zhangqijin/PycharmProjects/sleeper_mac/Sleeper/.build/arm64-apple-macosx/release","-o","/Users/zhangqijin/PycharmProjects/sleeper_mac/Sleeper/.build/arm64-apple-macosx/release/Sleeper","-module-name","Sleeper","-Xlinker","-no_warn_duplicate_libraries","-emit-executable","-Xlinker","-dead_strip","-Xlinker","-alias","-Xlinker","_Sleeper_main","-Xlinker","_main","-Xlinker","-rpath","-Xlinker","@loader_path","@/Users/zhangqijin/PycharmProjects/sleeper_mac/Sleeper/.build/arm64-apple-macosx/release/Sleeper.product/Objects.LinkFileList","-Xlinker","-rpath","-Xlinker","/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift-6.2/macosx","-target","arm64-apple-macosx14.0","-plugin-path","/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing","-sdk","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk","-F","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks","-F","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks","-I","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib","-L","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib","-g"]
+
+  "C.Sleeper-arm64-apple-macosx26.0-release.module":
+    tool: shell
+    inputs: ["/Users/zhangqijin/PycharmProjects/sleeper_mac/Sleeper/Sources/Sleeper/ContentView.swift","/Users/zhangqijin/PycharmProjects/sleeper_mac/Sleeper/Sources/Sleeper/SleepManager.swift","/Users/zhangqijin/PycharmProjects/sleeper_mac/Sleeper/Sources/Sleeper/SleeperApp.swift","/Users/zhangqijin/PycharmProjects/sleeper_mac/Sleeper/.build/arm64-apple-macosx/release/Sleeper.build/DerivedSources/resource_bundle_accessor.swift","/Users/zhangqijin/PycharmProjects/sleeper_mac/Sleeper/.build/arm64-apple-macosx/release/swift-version--58304C5D6DBC2206.txt","<Sleeper-arm64-apple-macosx26.0-release.module-resources>","/Users/zhangqijin/PycharmProjects/sleeper_mac/Sleeper/.build/arm64-apple-macosx/release/Sleeper.build/sources"]
+    outputs: ["/Users/zhangqijin/PycharmProjects/sleeper_mac/Sleeper/.build/arm64-apple-macosx/release/Sleeper.build/ContentView.swift.o","/Users/zhangqijin/PycharmProjects/sleeper_mac/Sleeper/.build/arm64-apple-macosx/release/Sleeper.build/SleepManager.swift.o","/Users/zhangqijin/PycharmProjects/sleeper_mac/Sleeper/.build/arm64-apple-macosx/release/Sleeper.build/SleeperApp.swift.o","/Users/zhangqijin/PycharmProjects/sleeper_mac/Sleeper/.build/arm64-apple-macosx/release/Sleeper.build/resource_bundle_accessor.swift.o","/Users/zhangqijin/PycharmProjects/sleeper_mac/Sleeper/.build/arm64-apple-macosx/release/Modules/Sleeper.swiftmodule"]
+    description: "Compiling Swift Module 'Sleeper' (4 sources)"
+    args: ["/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc","-module-name","Sleeper","-emit-dependencies","-emit-module","-emit-module-path","/Users/zhangqijin/PycharmProjects/sleeper_mac/Sleeper/.build/arm64-apple-macosx/release/Modules/Sleeper.swiftmodule","-output-file-map","/Users/zhangqijin/PycharmProjects/sleeper_mac/Sleeper/.build/arm64-apple-macosx/release/Sleeper.build/output-file-map.json","-whole-module-optimization","-num-threads","14","-c","@/Users/zhangqijin/PycharmProjects/sleeper_mac/Sleeper/.build/arm64-apple-macosx/release/Sleeper.build/sources","-I","/Users/zhangqijin/PycharmProjects/sleeper_mac/Sleeper/.build/arm64-apple-macosx/release/Modules","-target","arm64-apple-macosx14.0","-whole-module-optimization","-num-threads","14","-serialize-diagnostics","-O","-j14","-DSWIFT_PACKAGE","-DSWIFT_MODULE_RESOURCE_BUNDLE_AVAILABLE","-module-cache-path","/Users/zhangqijin/PycharmProjects/sleeper_mac/Sleeper/.build/arm64-apple-macosx/release/ModuleCache","-parseable-output","-Xfrontend","-entry-point-function-name","-Xfrontend","Sleeper_main","-color-diagnostics","-swift-version","5","-plugin-path","/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing","-sdk","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk","-F","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks","-F","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks","-I","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib","-L","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib","-g","-Xcc","-isysroot","-Xcc","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk","-Xcc","-F","-Xcc","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks","-Xcc","-F","-Xcc","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks","-Xcc","-fPIC","-Xcc","-g","-package-name","sleeper"]
+
+  "PackageStructure":
+    tool: package-structure-tool
+    inputs: ["/Users/zhangqijin/PycharmProjects/sleeper_mac/Sleeper/Sources/Sleeper/","/Users/zhangqijin/PycharmProjects/sleeper_mac/Sleeper/Package.swift","/Users/zhangqijin/PycharmProjects/sleeper_mac/Sleeper/Package.resolved"]
+    outputs: ["<PackageStructure>"]
+    description: "Planning build"
+    allow-missing-inputs: true
+
+  "Sleeper-arm64-apple-macosx26.0-release.module-resources":
+    tool: phony
+    inputs: ["/Users/zhangqijin/PycharmProjects/sleeper_mac/Sleeper/.build/arm64-apple-macosx/release/Sleeper_Sleeper.bundle/AppIcon.png"]
+    outputs: ["<Sleeper-arm64-apple-macosx26.0-release.module-resources>"]
+
