@@ -5,6 +5,7 @@ import Combine
 class SleepManager: ObservableObject {
     // Sleep Timer Properties
     @Published var timeRemaining: Int = 10
+    @Published var selectedDuration: Int = 10
     @Published var isActive: Bool = false
     @Published var isSleeping: Bool = false
     
@@ -23,7 +24,7 @@ class SleepManager: ObservableObject {
         // "pmset sleepnow" forces sleep regardless of assertions usually.
         
         // Reset state
-        timeRemaining = 10
+        timeRemaining = selectedDuration
         isActive = true
         isSleeping = false
         
@@ -46,7 +47,7 @@ class SleepManager: ObservableObject {
     
     func cancelTimer() {
         isActive = false
-        timeRemaining = 10
+        timeRemaining = selectedDuration
         timer?.cancel()
     }
     
@@ -66,7 +67,7 @@ class SleepManager: ObservableObject {
             DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
                 self.isActive = false
                 self.isSleeping = false
-                self.timeRemaining = 10
+                self.timeRemaining = self.selectedDuration
             }
         }
     }

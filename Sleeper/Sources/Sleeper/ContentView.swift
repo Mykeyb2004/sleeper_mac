@@ -17,8 +17,9 @@ struct ContentView: View {
                 VStack(spacing: 15) {
                     if sleepManager.isActive {
                         // Countdown State
-                        Text(sleepManager.isSleeping ? "Bye" : "\(sleepManager.timeRemaining)")
+                        Text(sleepManager.isSleeping ? "Bye" : timeString(from: sleepManager.timeRemaining))
                             .font(.system(size: 80, weight: .thin, design: .rounded))
+                            // Use a string ID for transition to ensure it animates correctly when text changes format
                             .contentTransition(.numericText(value: Double(sleepManager.timeRemaining)))
                             .foregroundStyle(.white)
                         
@@ -36,19 +37,44 @@ struct ContentView: View {
                             .font(.system(size: 40))
                             .foregroundStyle(.indigo)
                         
-                        Button {
-                            withAnimation(.spring()) {
-                                sleepManager.startTimer()
+                        VStack(spacing: 10) {
+                            Menu {
+                                Button("10 sec") { sleepManager.selectedDuration = 10 }
+                                Button("1 min") { sleepManager.selectedDuration = 60 }
+                                Button("5 min") { sleepManager.selectedDuration = 300 }
+                                Button("10 min") { sleepManager.selectedDuration = 600 }
+                                Button("30 min") { sleepManager.selectedDuration = 1800 }
+                                Button("1 hour") { sleepManager.selectedDuration = 3600 }
+                                Button("2 hours") { sleepManager.selectedDuration = 7200 }
+                            } label: {
+                                HStack(spacing: 4) {
+                                    Text("Duration: \(formatDuration(sleepManager.selectedDuration))")
+                                        .fontWeight(.medium)
+                                    Image(systemName: "chevron.down")
+                                        .font(.caption)
+                                }
+                                .foregroundStyle(.secondary)
+                                .padding(.horizontal, 10)
+                                .padding(.vertical, 5)
+                                .background(Material.regular, in: Capsule())
                             }
-                        } label: {
-                            Label("Sleep in 10s", systemImage: "moon.fill")
-                                .font(.headline)
-                                .frame(maxWidth: .infinity)
-                                .padding(.vertical, 8)
+                            .menuStyle(.button)
+                            .buttonStyle(.plain)
+                            
+                            Button {
+                                withAnimation(.spring()) {
+                                    sleepManager.startTimer()
+                                }
+                            } label: {
+                                Label("Sleep in \(formatDuration(sleepManager.selectedDuration))", systemImage: "moon.fill")
+                                    .font(.headline)
+                                    .frame(maxWidth: .infinity)
+                                    .padding(.vertical, 8)
+                            }
+                            .buttonStyle(.borderedProminent)
+                            .tint(.indigo)
+                            .controlSize(.large)
                         }
-                        .buttonStyle(.borderedProminent)
-                        .tint(.indigo)
-                        .controlSize(.large)
                         .padding(.horizontal, 40)
                     }
                 }
@@ -121,5 +147,27 @@ struct ContentView: View {
         }
         .frame(width: 320, height: 480) // Slightly taller for split view
         .background(Material.regular)
+    }
+    
+    // MARK: - Helpers
+    
+    private func formatDuration(_ seconds: Int) -> String {
+        if seconds < 60 {
+            return "\(seconds)s"
+        } else if seconds < 3600 {
+            return "\(seconds / 60)m"
+        } else {
+            return "\(seconds / 3600)h"
+        }
+    }
+    
+    private func timeString(from seconds: Int) -> String {
+        if seconds < 60 {
+            return "\(seconds)"
+        } else {
+            let m = seconds / 60
+            let s = seconds % 60
+            return String(format: "%d:%02d", m, s)
+        }
     }
 }
